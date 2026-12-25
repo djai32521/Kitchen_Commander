@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>키친 커맨더 — 도구 100개를 말로 지휘하는 요리 퍼즐</title>
+<meta name="description" content="“감자 껍질 벗기고 삶아서 으깨 줘.” 글이나 카드로 주방 도구 100개에게 순서를 지시해 주문을 완성하는 명령 퍼즐. 정전과 잠든 아기까지 고려해 열다섯 주문을 처리하세요.">
+<link rel="canonical" href="https://djai32521.github.io/Kitchen_Commander/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="키친 커맨더 — 도구 100개를 말로 지휘하는 요리 퍼즐">
+<meta property="og:description" content="글 한 줄이면 도구들이 달려 나옵니다. 순서가 틀리면 사고가 나고요.">
+<meta property="og:url" content="https://djai32521.github.io/Kitchen_Commander/">
+<meta property="og:image" content="https://djai32521.github.io/Kitchen_Commander/og.png">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍳</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <button id="homeBtn" class="brand" data-i18n="appName">키친 커맨더</button>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="soundBtn" aria-label="sound">🔊</button><button id="langBtn" aria-label="language">EN</button><button id="keyBtn" data-i18n="apiKey">API 키</button></div>
+</header>
+<main>
+<section id="menu">
+  <div class="hero">
+    <div><h1 data-i18n="hero">주방 도구 100개가<br>명령을 기다립니다</h1><p data-i18n="sub"></p><button id="startBtn" class="primary"></button></div>
+    <div class="say" aria-hidden="true"><p data-i18n="sample"></p><div id="parade"></div></div>
+  </div>
+  <div class="days" id="days"></div>
+  <form class="ai" id="aiForm"><label for="themeIn" data-i18n="aiAsk"></label><input id="themeIn" maxlength="80" data-i18n-ph="themePh"><button id="genBtn" data-i18n="gen"></button></form>
+  <h2><span data-i18n="book"></span> <small id="bookN"></small></h2>
+  <div id="book" class="book"></div>
+</section>
+
+<section id="game" hidden>
+  <article class="slip" id="slip"></article>
+  <div class="kitchen">
+    <div class="stage" id="stage"><div id="msg" class="msg" role="status"></div><div id="board" class="board"></div><div id="actor" class="actor"></div><button id="fast" class="fast" hidden>×3</button></div>
+    <div class="cmd">
+      <form id="sayForm"><button type="button" id="mic" hidden aria-label="voice">🎤</button><input id="say" autocomplete="off" enterkeyhint="send" data-i18n-ph="sayPh"><button id="sayBtn" data-i18n="order"></button></form>
+      <p id="how" class="how"></p>
+      <div class="tapeRow"><ol id="tape" class="tape"></ol><button id="go" class="primary" data-i18n="go"></button></div>
+      <div class="est"><span id="est"></span><button id="clear" data-i18n="clear"></button><button id="hint"></button></div>
+    </div>
+  </div>
+  <div class="rack">
+    <div class="pick"><b data-i18n="pick1"></b><div id="ings"></div></div>
+    <div class="pick"><b data-i18n="pick2"></b><div id="tabs" class="tabs"></div></div>
+    <div id="cards" class="cards"></div>
+  </div>
+  <div id="result" class="result" hidden></div>
+</section>
+</main>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Kitchen_Commander" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="keyDlg"><form method="dialog">
+  <h3 data-i18n="keyTitle"></h3><p data-i18n="keyHelp"></p>
+  <label>API Key<input id="keyIn" type="password" autocomplete="off"></label>
+  <label><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" placeholder="gemini-…" hidden>
+  <div class="row"><button value="cancel" data-i18n="cancel"></button><button id="keySave" value="ok" class="primary" data-i18n="save"></button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
